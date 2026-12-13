@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#efefeb">
+  <title>Fastback GT · BlenderCLI</title>
+  <meta name="description" content="Explore an original 1960s-style grand tourer made in BlenderCLI. Orbit the car, open the doors and compare both reference views with Cycles renders.">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main>
+    <canvas id="view" tabindex="0" aria-label="Fastback GT 3D viewer. Drag or use arrow keys to orbit. Scroll or use plus and minus to zoom. Press Home to reset."></canvas>
+    <header>
+      <a class="brand" href="https://github.com/SamG-Coder/BlenderCLI" target="_blank" rel="noopener"><img src="./mark.svg" width="32" height="32" alt="">BlenderCLI</a>
+      <nav>
+        <button id="notes"><i data-i="book"></i><span>Build notes</span></button>
+        <a href="https://github.com/SamG-Coder/Fastback-GT" target="_blank" rel="noopener" class="github" aria-label="Viewer on GitHub"><i data-i="github"></i><span>GitHub</span><i data-i="external"></i></a>
+      </nav>
+    </header>
+    <section id="showroom">
+      <div class="title">
+        <div class="eyebrow">1960s grand tourer</div>
+        <h1>Fastback <em>GT</em></h1>
+      </div>
+      <div id="loading" role="status"><span id="percent">Loading model</span><progress max="1" value="0"></progress></div>
+      <div id="fallback" hidden><img alt="Front left Cycles render of Fastback GT"><p>3D is unavailable. Showing the Cycles render. <button id="retry">Retry</button></p></div>
+      <div class="tools interactive" role="group" aria-label="Viewer tools">
+        <button id="plus" aria-label="Zoom in" title="Zoom in (+)"><i data-i="plus"></i></button>
+        <button id="minus" aria-label="Zoom out" title="Zoom out (−)"><i data-i="minus"></i></button>
+        <button id="reset" aria-label="Reset view" title="Reset view (Home)"><i data-i="reset"></i></button>
+        <button id="full" aria-label="Fullscreen" title="Fullscreen"><i data-i="full"></i></button>
+      </div>
+      <div class="hint interactive"><i data-i="orbit"></i><span id="help">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</span></div>
+    </section>
+    <footer class="interactive">
+      <section class="finish" aria-label="Paint finish">
+        <div id="finish-name" aria-live="polite">Petrol teal</div>
+        <div id="paints" role="group" aria-label="Paint colours"></div>
+      </section>
+      <div class="angles" role="group" aria-label="Camera views">
+        <button data-angle="front" aria-pressed="true">Front ¾</button>
+        <button data-angle="side" aria-pressed="false">Side</button>
+        <button data-angle="rear" aria-pressed="false">Rear ¾</button>
+        <button data-angle="top" aria-pressed="false">Top</button>
+      </div>
+      <div class="accessories">
+        <button id="doors" aria-pressed="false"><i data-i="door"></i>Doors</button>
+        <button id="spin" aria-pressed="false"><i data-i="spin"></i>Auto rotate</button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="story">
+    <div class="dialog-main">
+      <div class="dialog-heading"><span class="eyebrow">BlenderCLI</span><button id="close" aria-label="Close build notes" autofocus><i data-i="close"></i></button></div>
+      <h2 id="story">Build notes</h2>
+      <p>Two generated studio views guided the shape of this coupé. BlenderCLI fitted the cameras to shared landmarks, then built the body, cabin and running gear as editable geometry. The web viewer uses the same model with real-time materials.</p>
+      <div class="compare-bar"><h3>Reference &amp; render</h3><div class="compare-controls"><button data-shot="front-left" aria-pressed="true">Front</button><button data-shot="rear-right" aria-pressed="false">Rear</button></div></div>
+      <div class="compare">
+        <figure><img id="reference" alt="Generated reference"><figcaption>Generated reference</figcaption></figure>
+        <figure><img id="render" alt="Cycles render of the model"><figcaption>BlenderCLI · Cycles</figcaption></figure>
+      </div>
+      <h3>What changed in BlenderCLI</h3>
+      <dl>
+        <dt>Camera fitting</dt><dd>Each view uses 11 fit points and four independent checks. The fit averaged 13.16 px RMS at the front and 11.57 px at the rear. The 2.67 m wheelbase is an estimate.</dd>
+        <dt>Curved panels</dt><dd>Intersecting guides shaped the reflectors and radiator. Aperture cuts made the bulb sockets. The door cuts needed a separate script to keep both halves of the surface.</dd>
+        <dt>Motion checks</dt><dd>Test sweeps caught the doors clipping the wings. After a hinge adjustment, both doors cleared every sampled position through 60°. The wheels also cleared a full sampled revolution.</dd>
+      </dl>
+      <p class="small">The scene contains 552 meshes, two curves and 30 materials. The web export combines fixed parts by material and retains all 1,604,884 triangles. The inferred panel depths and simplified underbody are intended for visual inspection.</p>
+      <a class="more" href="https://github.com/SamG-Coder/BlenderCLI/commit/769414488aea45223d5005aa47871be48fd62458" rel="noopener" target="_blank">View the BlenderCLI changes<i data-i="external"></i></a>
+    </div>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
