@@ -76,7 +76,7 @@ async function start() {
   scene.add(model,ground(shadow))
   const fit=fitToView(model,camera,radius,target)
   controls.target.copy(target)
-  let request=0,transition=null,last=0,open=false,progress=0
+  let request=0,transition=null,last=0,open=false,progress=0,doorTime=0
   function invalidate(){
     if(!request && !notes.open && !document.hidden) request=requestAnimationFrame(draw)
   }
@@ -105,7 +105,10 @@ async function start() {
     }
     const end=+open
     if(progress!==end) {
-      progress=reduceMotion.matches?end:T.MathUtils.clamp(progress+(open?1:-1)*dt/.82,0,1)
+      // Advance by elapsed time even when software rendering takes longer than a frame.
+      const elapsed=Math.max(0,time-doorTime)
+      doorTime=time
+      progress=reduceMotion.matches?end:T.MathUtils.clamp(progress+(open?1:-1)*elapsed/820,0,1)
       const theta=rad(60)*T.MathUtils.smootherstep(progress,0,1)
       doors[0].rotation.y=-theta
       doors[1].rotation.y=theta
@@ -155,6 +158,7 @@ async function start() {
   $('#spin').onclick=()=>spin(!controls.autoRotate)
   $('#doors').onclick=()=>{
     open=!open
+    doorTime=performance.now()
     $('#doors').setAttribute('aria-pressed',String(open))
     if(controls.getDistance()<8 && open) zoom(radius/controls.getDistance())
     invalidate()

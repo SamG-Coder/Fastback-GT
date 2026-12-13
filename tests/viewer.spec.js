@@ -20,7 +20,7 @@ test('the live 3D canvas responds to the viewer controls', async ({page,baseURL}
   const button=label=>page.getByRole('button',{name:label,exact:true})
   const change=async (label,previous)=>{
     await button(label).click()
-    await expect.poll(frame,{timeout:10000}).not.toEqual(previous)
+    await expect.poll(frame,{timeout:30000,message:'Rendered model changed after '+label}).not.toEqual(previous)
   }
   await change('Garnet red',front)
   await expect(page.locator('#finish-name')).toHaveText('Garnet red')
@@ -32,7 +32,7 @@ test('the live 3D canvas responds to the viewer controls', async ({page,baseURL}
   await page.waitForTimeout(950)
   await button('Auto rotate').click()
   const turning=await frame()
-  await expect.poll(frame).not.toEqual(turning)
+  await expect.poll(frame,{timeout:30000}).not.toEqual(turning)
   await button('Auto rotate').click()
   await page.emulateMedia({reducedMotion:'reduce'})
   for(const label of ['Top','Side','Zoom in','Zoom out','Reset view']) await change(label,await frame())
