@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apex 01 — Interactive 3D study</title>
+<meta name="description" content="Orbit the Apex 01, try six finishes and explore a rear-engined concept car modelled in BlenderCLI.">
+<meta name="theme-color" content="#e5e9ee">
+<meta property="og:title" content="Apex 01 — Interactive 3D study">
+<meta property="og:image" content="https://samg-coder.github.io/Fastback-GT/apex/preview.webp">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" as="font" href="./archivo.woff2" type="font/woff2" crossorigin>
+</head>
+<body>
+<main>
+  <canvas id="stage" aria-label="Apex 01. Drag or use the arrow keys to orbit. Pinch, scroll or use plus and minus to zoom. Home resets the camera." tabindex="0"></canvas>
+  <div id="loading" role="status"><span id="status">Loading model</span><progress max="100" value="0"></progress></div>
+  <div id="fallback" hidden><img src="./preview.webp" alt="Silver Apex 01 in a studio"><div>3D unavailable · Showing a Blender render <button id="retry">Retry</button></div></div>
+  <header><h1><img src="./mark.svg" alt="">APEX<span>01</span></h1>
+    <div class="actions">
+      <button id="details" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>Details</button>
+      <button id="fullscreen" class="round" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </div>
+  </header>
+  <div class="tools controls">
+    <button id="plus" class="round" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="minus" class="round" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="reset" class="round" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3.5 10A8.5 8.5 0 1 1 5 17M3.5 4v6h6"/></svg></button>
+  </div>
+  <footer class="controls">
+    <section id="finishes" aria-label="Exterior finish">
+      <div id="paint" aria-live="polite">Ice silver</div>
+      <div id="swatches" role="group" aria-label="Paint colour"></div>
+    </section>
+    <section id="cameras" aria-label="Camera controls">
+      <div id="hint"><svg viewBox="0 0 24 24"><path d="M8 20C4 19 2 17 2 14s4-5 10-5 10 2 10 5-4 5-9 5m3-3-3 3 3 3M10 5h4"/></svg><span>Drag to orbit</span><i></i><span id="howzoom">Scroll to zoom</span></div>
+      <div id="views" role="group" aria-label="Camera angles">
+        <button aria-pressed="true">3/4</button><button>Front</button><button>Side</button><button>Rear</button><button>Top</button>
+      </div>
+    </section>
+    <button id="spin" aria-pressed="false" aria-label="Auto rotate" title="Auto rotate">
+      <svg viewBox="0 0 24 24"><path d="M5.4 7C3.3 8.1 2 9.9 2 12c0 3.5 4.5 6.2 10 6.2s10-2.7 10-6.2c0-3.3-4.1-6-9.2-6.2M16 2.5l-3.5 3.3 3.5 3.4"/><path fill="currentColor" stroke="none" d="m10 9 5 3-5 3z"/></svg>
+      <span>Auto rotate</span>
+    </button>
+  </footer>
+</main>
+<dialog id="spec"><div class="sheet">
+  <form method="dialog"><button class="round" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+  <h2>Apex 01</h2><p>A rear-engined two-seater built from a hand sketch. The single bonnet vent, roof scoop and raised rear wing follow the original drawing.</p>
+  <dl><div><dt>Length</dt><dd>4,676 mm</dd></div><div><dt>Body width</dt><dd>2,057 mm</dd></div><div><dt>Height</dt><dd>1,182 mm</dd></div><div><dt>Wheelbase</dt><dd>2,645 mm</dd></div><div><dt>Triangles</dt><dd>718,303</dd></div></dl>
+  <p>Modelled with <a href="https://github.com/SamG-Coder/BlenderCLI" target="_blank" rel="noopener">BlenderCLI</a> and rendered in Three.js. The dimensions are estimates for this design study.</p>
+  <div class="links"><a href="./apex.glb" download="Apex-01.glb">Download GLB ↓</a><a href="https://github.com/SamG-Coder/Fastback-GT/tree/main/public/apex" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div></dialog>
+<script type="module" src="./viewer.js"></script>
+</body></html>
