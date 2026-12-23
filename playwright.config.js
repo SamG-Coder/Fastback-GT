@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir:'tests',
+  // Both viewers use CPU-based WebGL in CI. Render one at a time on the shared runner.
+  workers:process.env.CI ? 1 : undefined,
   timeout:240000,
   use:{
     baseURL:process.env.VIEWER_URL || 'http://127.0.0.1:4187/',
